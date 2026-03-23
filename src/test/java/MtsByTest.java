@@ -1,3 +1,4 @@
+import io.qameta.allure.*;
 import org.junit.jupiter.api.Test;
 
 import java.util.Set;
@@ -5,9 +6,15 @@ import java.util.Set;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+@Epic("MTS")
+@Feature("Онлайн пополнение без комиссии")
+@Owner("Pavel")
 public class MtsByTest extends BaseTest {
 
     @Test
+    @Story("Проверка заголовка блока")
+    @Severity(SeverityLevel.MINOR)
+    @Description("Проверка, что блок содержит текст 'Онлайн пополнение' и 'без комиссии'")
     void checkBlockTitle() {
         String text = homePage.getBlockText();
 
@@ -16,6 +23,9 @@ public class MtsByTest extends BaseTest {
     }
 
     @Test
+    @Story("Проверка логотипов платёжных систем")
+    @Severity(SeverityLevel.NORMAL)
+    @Description("Проверка наличия логотипов Visa, Verified by Visa, MasterCard, MasterCard SecureCode, Белкарт")
     void checkPaymentSystemLogos() {
         assertTrue(homePage.isPaymentLogoPresent("visa"),
                 "Не найден логотип Visa");
@@ -34,6 +44,9 @@ public class MtsByTest extends BaseTest {
     }
 
     @Test
+    @Story("Проверка ссылки 'Подробнее о сервисе'")
+    @Severity(SeverityLevel.MINOR)
+    @Description("Проверка перехода по ссылке 'Подробнее о сервисе'")
     void checkMoreInfoLink() {
         String oldWindow = driver.getWindowHandle();
         Set<String> oldHandles = driver.getWindowHandles();
@@ -45,6 +58,9 @@ public class MtsByTest extends BaseTest {
     }
 
     @Test
+    @Story("Проверка надписей в полях всех типов оплаты")
+    @Severity(SeverityLevel.CRITICAL)
+    @Description("Проверка полей для вкладок: Услуги связи, Домашний интернет, Рассрочка, Задолженность")
     void checkFieldLabelsForEachPaymentType() {
         homePage.selectTab("Услуги связи");
         assertTrue(homePage.isFieldPresentInActiveBlock(TestData.COMMUNICATION_FIELD_1.toArray(new String[0])),
@@ -72,6 +88,9 @@ public class MtsByTest extends BaseTest {
     }
 
     @Test
+    @Story("Проверка окна оплаты для услуг связи")
+    @Severity(SeverityLevel.BLOCKER)
+    @Description("Проверка суммы, телефона, полей карты и логотипов платёжных систем в окне оплаты")
     void checkCommunicationPaymentWindow() {
         PaymentPage paymentPage = homePage
                 .fillCommunicationFields(TestData.PHONE_NUMBER, TestData.PAYMENT_AMOUNT)
